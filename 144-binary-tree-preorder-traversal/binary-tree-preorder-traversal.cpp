@@ -10,21 +10,21 @@
  * };
  */
 class Solution {
-public:
-    vector<int>ans;
-    vector<int> preorderTraversal(TreeNode* root) {
-       
-        //     preorderTraversal(root->right);
-        //     preorderTraversal(root->right);
-        if(root){
-            ans.push_back(root->val);
-
-            preorderTraversal(root->left);
-            preorderTraversal(root->right);
-
+private:
+    vector<int>v; 
+    void slove(TreeNode* r){
+        if(r){
+            v.push_back(r->val);
+            slove(r->left);
+            slove(r->right);
         }
-        return ans;
 
+    }
+public:
+    vector<int> preorderTraversal(TreeNode* root) {
+        if(!root)return {};
+        slove(root);
+        return v;
         
     }
 };
