@@ -5,7 +5,6 @@ public:
         vector<char> st;
         for (int i = 0; i < n; i++) {
             char c = s[i];
-
             if (!st.empty()) {
                 int diff = abs(st.back() - c);
                 if (diff == 1 || diff == 25) {
